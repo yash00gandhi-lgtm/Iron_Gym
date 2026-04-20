@@ -1,0 +1,376 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trainers — Iron Empire Gym Kanpur</title>
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<style>
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.trainer-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+.trainer-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(0,255,136,0.3);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), var(--glow-green);
+}
+.trainer-photo {
+  height: 300px;
+  background: linear-gradient(135deg, #0a1a0a, #001200);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem;
+  position: relative;
+  overflow: hidden;
+}
+.trainer-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--dark) 0%, transparent 60%);
+}
+.trainer-photo-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,255,136,0.1);
+  opacity: 0;
+  transition: var(--transition);
+}
+.trainer-card:hover .trainer-photo-overlay { opacity: 1; }
+.trainer-socials {
+  display: flex; gap: 12px;
+}
+.trainer-social-btn {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--neon-green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition);
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  color: var(--neon-green);
+}
+.trainer-social-btn:hover {
+  background: var(--neon-green);
+  color: var(--black);
+}
+.trainer-body { padding: 24px; }
+.trainer-name {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+.trainer-role {
+  color: var(--neon-green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  margin-bottom: 14px;
+}
+.trainer-bio {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.trainer-stats {
+  display: flex; gap: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.trainer-stat {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  border-right: 1px solid var(--glass-border);
+}
+.trainer-stat:last-child { border-right: none; }
+.trainer-stat-num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--neon-green);
+}
+.trainer-stat-lbl {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.trainer-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.trainer-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+/* Head trainer featured -->*/
+.trainer-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+}
+.trainer-featured .trainer-photo { height: auto; min-height: 380px; }
+
+@media (max-width: 1024px) {
+  .trainers-grid { grid-template-columns: 1fr 1fr; }
+  .trainer-featured { grid-column: auto; grid-template-columns: 1fr; }
+  .trainer-featured .trainer-photo { min-height: 280px; }
+}
+@media (max-width: 768px) {
+  .trainers-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<!-- <div class="urgency-bar">🏆 Train with the Best — Book a Personal Training Trial Session for just ₹499 (Limited slots)</div> -->
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/index1/" class="nav-logo">IRON<span>EMPIRE</span></a>
+    <ul class="nav-links">
+  <li><a href="{% url 'home' %}">Home</a></li>
+  <li><a href="{% url 'about' %}">About</a></li>
+  <li><a href="{% url 'programs' %}">Programs</a></li>
+  <li><a href="{% url 'trainers' %}">Trainers</a></li>
+  <li><a href="{% url 'pricing' %}">Pricing</a></li>
+  <li><a href="{% url 'contact' %}">Contact</a></li>
+  <li><a href="{% url 'pricing' %}" class="nav-cta">Join Now</a></li>
+</ul>
+    <button class="nav-toggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero" style="padding-top:120px;">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">Home <span>›</span> Trainers</div>
+      <h1 class="display" style="font-size:clamp(4rem,9vw,8rem);line-height:0.9;">
+        MEET THE<br><span class="text-green">COACHES</span>
+      </h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;margin-top:20px;max-width:540px;">
+        18 certified experts. Combined 80+ years of experience. Every trainer at Iron Empire is handpicked for their knowledge, dedication, and ability to deliver real results.
+      </p>
+    </div>
+  </div>
+</section>
+<div class="glow-line"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="trainers-grid">
+
+      <!-- FEATURED HEAD COACH -->
+      <div class="trainer-card trainer-featured reveal">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,#001a08,#003010);">
+          <span style="font-size:8rem;">🧑‍💪</span>
+          <div class="trainer-photo-overlay z-index:2">
+            <div class="trainer-socials">
+              <a href="#" class="trainer-social-btn">📘</a>
+              <a href="#" class="trainer-social-btn">📸</a>
+            </div>
+          </div>
+        </div>
+        <div class="trainer-body" style="display:flex;flex-direction:column;justify-content:center;padding:40px;">
+          <div class="badge badge-green" style="margin-bottom:14px;">Head Coach & Founder</div>
+          <h2 class="trainer-name" style="font-size:2rem;">Rajesh Tiwari</h2>
+          <div class="trainer-role">Strength & Conditioning Director</div>
+          <p class="trainer-bio" style="max-width:500px;">National-level powerlifter turned elite coach. Rajesh has 15+ years of competitive and coaching experience. He's trained state champions, national athletes, and thousands of everyday people who wanted to change their lives. His philosophy: discipline over motivation, science over guesswork.</p>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-num">15+</div><div class="trainer-stat-lbl">Yrs Exp</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">500+</div><div class="trainer-stat-lbl">Clients</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">12</div><div class="trainer-stat-lbl">Certifications</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">3</div><div class="trainer-stat-lbl">National Medals</div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Powerlifting</span>
+            <span class="trainer-tag">Strength & Conditioning</span>
+            <span class="trainer-tag">Sports Nutrition</span>
+            <span class="trainer-tag">NSCA-CSCS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer 2 -->
+      <div class="trainer-card reveal delay-1">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,#1a0800,#300e00);">
+          <span>👩‍💪</span>
+          <div class="trainer-photo-overlay">
+            <div class="trainer-socials"><a href="#" class="trainer-social-btn">📘</a><a href="#" class="trainer-social-btn">📸</a></div>
+          </div>
+        </div>
+        <div class="trainer-body">
+          <h3 class="trainer-name">Neha Sharma</h3>
+          <div class="trainer-role" style="color:var(--neon-orange);">Nutrition & Weight Loss Coach</div>
+          <p class="trainer-bio">ACE-certified with a Masters in Sports Nutrition. Neha has helped 300+ women achieve sustainable fat loss without crash diets or restriction. Her approach combines science with psychology for lasting results.</p>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-num">8 yrs</div><div class="trainer-stat-lbl">Experience</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">300+</div><div class="trainer-stat-lbl">Clients</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">ACE</div><div class="trainer-stat-lbl">Certified</div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Weight Loss</span>
+            <span class="trainer-tag">Nutrition</span>
+            <span class="trainer-tag">Women's Fitness</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer 3 -->
+      <div class="trainer-card reveal delay-2">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,#001520,#002535);">
+          <span>🏋️</span>
+          <div class="trainer-photo-overlay">
+            <div class="trainer-socials"><a href="#" class="trainer-social-btn">📘</a><a href="#" class="trainer-social-btn">📸</a></div>
+          </div>
+        </div>
+        <div class="trainer-body">
+          <h3 class="trainer-name">Ravi Gupta</h3>
+          <div class="trainer-role">Powerlifting Specialist</div>
+          <p class="trainer-bio">Former UP State Powerlifting Champion. Ravi coaches athletes from beginner to competitive level. His programming has helped clients add 50–100kg to their total lifts in under a year.</p>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-num">10 yrs</div><div class="trainer-stat-lbl">Experience</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">200+</div><div class="trainer-stat-lbl">Athletes</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">IPF</div><div class="trainer-stat-lbl">Certified</div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Powerlifting</span>
+            <span class="trainer-tag">Strength</span>
+            <span class="trainer-tag">Technique</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer 4 -->
+      <div class="trainer-card reveal delay-3">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,#0a0015,#18002a);">
+          <span>🤸</span>
+          <div class="trainer-photo-overlay">
+            <div class="trainer-socials"><a href="#" class="trainer-social-btn">📘</a><a href="#" class="trainer-social-btn">📸</a></div>
+          </div>
+        </div>
+        <div class="trainer-body">
+          <h3 class="trainer-name">Priyanka Singh</h3>
+          <div class="trainer-role" style="color:#cc66ff;">Yoga & Flexibility Expert</div>
+          <p class="trainer-bio">500-hour RYT certified with a background in dance and physiotherapy. Priyanka's classes blend therapeutic movement with performance enhancement — perfect for recovery and athletic longevity.</p>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-num">7 yrs</div><div class="trainer-stat-lbl">Experience</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">400+</div><div class="trainer-stat-lbl">Students</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">RYT</div><div class="trainer-stat-lbl">500hr Cert.</div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Yoga</span>
+            <span class="trainer-tag">Flexibility</span>
+            <span class="trainer-tag">Recovery</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer 5 -->
+      <div class="trainer-card reveal delay-4">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,#001515,#002020);">
+          <span>⚡</span>
+          <div class="trainer-photo-overlay">
+            <div class="trainer-socials"><a href="#" class="trainer-social-btn">📘</a><a href="#" class="trainer-social-btn">📸</a></div>
+          </div>
+        </div>
+        <div class="trainer-body">
+          <h3 class="trainer-name">Arjun Verma</h3>
+          <div class="trainer-role">Functional Fitness & HIIT Coach</div>
+          <p class="trainer-bio">NASM Elite Trainer and former Army PTI. Arjun's functional fitness classes are legendary for their intensity and effectiveness. He specializes in rapid fat loss and athletic conditioning.</p>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-num">9 yrs</div><div class="trainer-stat-lbl">Experience</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">450+</div><div class="trainer-stat-lbl">Clients</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">NASM</div><div class="trainer-stat-lbl">Elite</div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">HIIT</span>
+            <span class="trainer-tag">Functional</span>
+            <span class="trainer-tag">Military Fit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer 6 -->
+      <div class="trainer-card reveal delay-5">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,#1a0a00,#2a1500);">
+          <span>🏃</span>
+          <div class="trainer-photo-overlay">
+            <div class="trainer-socials"><a href="#" class="trainer-social-btn">📘</a><a href="#" class="trainer-social-btn">📸</a></div>
+          </div>
+        </div>
+        <div class="trainer-body">
+          <h3 class="trainer-name">Kavita Mishra</h3>
+          <div class="trainer-role" style="color:var(--neon-orange);">Sports Performance Coach</div>
+          <p class="trainer-bio">Ex-state-level sprinter turned performance coach. Kavita works with cricketers, footballers, and track athletes to improve speed, power, and sport-specific fitness.</p>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-num">6 yrs</div><div class="trainer-stat-lbl">Experience</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">150+</div><div class="trainer-stat-lbl">Athletes</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-num">NSCA</div><div class="trainer-stat-lbl">CSCS</div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Speed</span>
+            <span class="trainer-tag">Agility</span>
+            <span class="trainer-tag">Athletic Perf.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title display" style="font-size:clamp(3rem,7vw,6rem);margin-bottom:20px;">
+        TRAIN WITH THE<br><span class="text-green">BEST IN KANPUR</span>
+      </h2>
+      <p style="color:var(--text-secondary);font-size:1.1rem;max-width:480px;margin:0 auto 40px;">
+        Book a 1-on-1 trial session with any of our coaches. Find your perfect match and start your transformation.
+      </p>
+      <div class="cta-btns">
+        <a href="/contact/" class="btn btn-primary">Book Trial Session →</a>
+        <a href="/pricing/" class="btn btn-secondary">View Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><div class="footer-logo">IRON<span>EMPIRE</span></div><p class="footer-desc">Kanpur's most premium fitness destination.</p><div class="footer-social"><a href="#" class="social-btn">📘</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">▶️</a></div></div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="/index1/">Home</a></li><li><a href="/about1/">About</a></li><li><a href="/programs/">Programs</a></li></ul></div>
+    <div><div class="footer-heading">Programs</div><ul class="footer-links"><li><a href="/programs/">Weight Loss</a></li><li><a href="/programs/">Muscle Gain</a></li><li><a href="/programs/">Personal Training</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><ul class="footer-links"><li><a href="tel:+919876543210">📞 +91 98765 43210</a></li><li><a href="https://wa.me/919876543210">💬 WhatsApp</a></li><li><a href="/contact/">📍 Swaroop Nagar, Kanpur</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Iron Empire Gym.</span><span>Kanpur's #1 Premium Gym 🏆</span></div>
+</div></footer>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

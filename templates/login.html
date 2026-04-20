@@ -1,0 +1,377 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Member Login — Iron Empire Gym</title>
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<style>
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Left panel */
+.auth-panel-left {
+  background: linear-gradient(160deg, #030303 0%, #001408 60%, #001a08 100%);
+  display: flex; flex-direction: column;
+  padding: 40px 60px;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(0,255,136,0.1);
+}
+.auth-left-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 60%, rgba(0,255,136,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(255,107,0,0.04) 0%, transparent 60%);
+}
+.auth-left-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.auth-left-content {
+  position: relative; z-index: 2;
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: space-between;
+}
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+.auth-logo span { color: var(--neon-green); }
+
+.auth-headline {
+  margin: auto 0;
+}
+.auth-headline h2 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 0.9;
+  margin-bottom: 20px;
+}
+.auth-headline p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+.auth-perks { list-style: none; }
+.auth-perk {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.perk-icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  background: rgba(0,255,136,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+.auth-left-bottom {
+  color: var(--text-muted); font-size: 0.78rem;
+}
+
+/* Right panel */
+.auth-panel-right {
+  background: var(--dark2);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+}
+.auth-form-box {
+  width: 100%; max-width: 420px;
+}
+.auth-tabs {
+  display: flex; gap: 0;
+  background: var(--dark3);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 36px;
+}
+.auth-tab {
+  flex: 1;
+  background: none; border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 0.9rem; letter-spacing: 0.08em;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: none;
+  transition: var(--transition);
+}
+.auth-tab.active {
+  background: var(--neon-green);
+  color: var(--black);
+}
+.auth-form-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem; line-height: 1; margin-bottom: 6px;
+}
+.auth-form-sub { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 28px; }
+
+.auth-form-group { margin-bottom: 18px; }
+.auth-label {
+  display: block;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-secondary); margin-bottom: 8px;
+}
+.auth-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-body); font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: var(--transition); outline: none;
+}
+.auth-input:focus {
+  border-color: var(--neon-green);
+  background: rgba(0,255,136,0.04);
+  box-shadow: 0 0 0 3px rgba(0,255,136,0.1);
+}
+.auth-input::placeholder { color: var(--text-muted); }
+
+.auth-forgot {
+  display: block; text-align: right;
+  font-size: 0.78rem; color: var(--neon-green);
+  margin-top: -10px; margin-bottom: 20px;
+  transition: var(--transition);
+}
+.auth-forgot:hover { color: #00ffaa; }
+
+.auth-submit {
+  width: 100%;
+  background: var(--neon-green); color: var(--black);
+  border: none; border-radius: 10px;
+  padding: 16px;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: none; transition: var(--transition);
+  box-shadow: var(--glow-green);
+}
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(0,255,136,0.5);
+}
+
+.auth-divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 24px 0;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--glass-border);
+}
+.auth-divider span { font-size: 0.78rem; color: var(--text-muted); }
+
+.auth-social-btns { display: flex; gap: 12px; }
+.auth-social-btn {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: var(--font-body); font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: none; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.auth-social-btn:hover { border-color: var(--neon-green); color: var(--text-primary); }
+
+.auth-switch {
+  text-align: center; margin-top: 24px;
+  font-size: 0.85rem; color: var(--text-secondary);
+}
+.auth-switch a { color: var(--neon-green); font-weight: 600; }
+.auth-switch a:hover { text-decoration: underline; }
+
+/* Member perks strip */
+.member-perks-strip {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;
+}
+.member-perk-tag {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--neon-green);
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.2);
+  padding: 5px 12px; border-radius: 100px;
+}
+
+/* Form panels */
+#signup-form { display: none; }
+
+@media (max-width: 768px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-panel-left { display: none; }
+  .auth-panel-right { padding: 20px; min-height: 100vh; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div class="auth-page">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-panel-left">
+    <div class="auth-left-bg"></div>
+    <div class="auth-left-grid"></div>
+    <div class="auth-left-content">
+      <a href="/index1/" class="auth-logo">IRON<span>EMPIRE</span></a>
+
+      <div class="auth-headline">
+        <h2 class="display">YOUR<br><span class="text-green">EMPIRE.</span><br>YOUR<br>ACCESS.</h2>
+        <p style="margin-top:20px;">Log in to track your progress, manage your membership, book classes, and connect with your trainer.</p>
+        <div class="member-perks-strip">
+          <span class="member-perk-tag">Track Progress</span>
+          <span class="member-perk-tag">Book Classes</span>
+          <span class="member-perk-tag">Trainer Chat</span>
+          <span class="member-perk-tag">Diet Plans</span>
+        </div>
+      </div>
+
+      <div>
+        <ul class="auth-perks">
+          <li class="auth-perk">
+            <div class="perk-icon">📊</div>
+            <span>Real-time progress dashboard with InBody data</span>
+          </li>
+          <li class="auth-perk">
+            <div class="perk-icon">📅</div>
+            <span>Book & manage class reservations instantly</span>
+          </li>
+          <li class="auth-perk">
+            <div class="perk-icon">💬</div>
+            <span>Direct messaging with your personal trainer</span>
+          </li>
+          <li class="auth-perk">
+            <div class="perk-icon">🥗</div>
+            <span>Custom nutrition plans & macro tracking</span>
+          </li>
+        </ul>
+        <p class="auth-left-bottom" style="margin-top:24px;">© 2025 Iron Empire Gym · Kanpur's #1 Premium Gym</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-panel-right">
+    <div class="auth-form-box">
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showTab('login')">Member Login</button>
+        <button class="auth-tab" onclick="showTab('signup')">New Member</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form">
+        <h2 class="auth-form-title display">WELCOME<br><span class="text-green">BACK</span></h2>
+        <p class="auth-form-sub">Sign in to your Iron Empire member account.</p>
+
+        <div class="auth-form-group">
+          <label class="auth-label">Phone Number or Email</label>
+          <input type="text" class="auth-input" placeholder="+91 98765 43210 or email@example.com"/>
+        </div>
+        <div class="auth-form-group">
+          <label class="auth-label">Password</label>
+          <input type="password" class="auth-input" placeholder="Enter your password"/>
+        </div>
+        <a href="#" class="auth-forgot">Forgot password?</a>
+
+        <button class="auth-submit" onclick="handleLogin()">Sign In →</button>
+
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="auth-social-btns">
+          <button class="auth-social-btn">📱 OTP Login</button>
+          <button class="auth-social-btn">📘 Facebook</button>
+          <button class="auth-social-btn">🔵 Google</button>
+        </div>
+
+        <div class="auth-switch">
+          Not a member yet? <a href="/pricing/">Join Iron Empire →</a>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signup-form">
+        <h2 class="auth-form-title display">JOIN THE<br><span class="text-green">EMPIRE</span></h2>
+        <p class="auth-form-sub">Create your member account and start your transformation.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="auth-form-group">
+            <label class="auth-label">First Name</label>
+            <input type="text" class="auth-input" placeholder="Rahul"/>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-label">Last Name</label>
+            <input type="text" class="auth-input" placeholder="Sharma"/>
+          </div>
+        </div>
+        <div class="auth-form-group">
+          <label class="auth-label">Phone Number</label>
+          <input type="tel" class="auth-input" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="auth-form-group">
+          <label class="auth-label">Email Address</label>
+          <input type="email" class="auth-input" placeholder="you@email.com"/>
+        </div>
+        <div class="auth-form-group">
+          <label class="auth-label">Create Password</label>
+          <input type="password" class="auth-input" placeholder="Min 8 characters"/>
+        </div>
+        <div class="auth-form-group">
+          <label class="auth-label">Membership Plan</label>
+          <select class="auth-input" style="-webkit-appearance:none;">
+            <option>Starter — ₹1,499/mo</option>
+            <option>Pro — ₹2,999/mo ⭐</option>
+            <option>Elite — ₹5,999/mo</option>
+          </select>
+        </div>
+
+        <button class="auth-submit" onclick="handleSignup()">Create Account & Join →</button>
+
+        <div class="auth-switch">
+          Already a member? <a href="#" onclick="showTab('login'); return false;">Sign in here</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/main.js' %}"></script>
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t, i) => {
+    t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'signup' && i === 1));
+  });
+  document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('signup-form').style.display = tab === 'signup' ? '' : 'none';
+}
+
+function handleLogin() {
+  alert('In a real implementation, this would authenticate the member.\n\nFor demo: Connect this to your backend / Firebase / Supabase auth.');
+}
+
+function handleSignup() {
+  alert('In a real implementation, this would create the member account.\n\nFor demo: Connect this to your backend / CRM.');
+}
+</script>
+</body>
+</html>

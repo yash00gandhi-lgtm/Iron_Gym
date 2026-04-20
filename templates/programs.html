@@ -1,0 +1,369 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Programs — Iron Empire Gym Kanpur</title>
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<style>
+.programs-full-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.prog-full-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex; flex-direction: column;
+}
+.prog-full-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.prog-full-card:hover .prog-accent-bar { width: 100%; }
+.prog-accent-bar {
+  height: 4px;
+  background: var(--neon-green);
+  width: 0;
+  transition: width 0.5s ease;
+  box-shadow: var(--glow-green);
+}
+.prog-accent-bar.orange { background: var(--neon-orange); box-shadow: var(--glow-orange); }
+.prog-accent-bar.red { background: var(--neon-red); box-shadow: var(--glow-red); }
+.prog-header {
+  padding: 32px;
+  background: linear-gradient(180deg, rgba(0,255,136,0.04) 0%, transparent 100%);
+  border-bottom: 1px solid var(--glass-border);
+}
+.prog-header.orange-bg { background: linear-gradient(180deg, rgba(255,107,0,0.04) 0%, transparent 100%); }
+.prog-header.red-bg { background: linear-gradient(180deg, rgba(255,34,68,0.04) 0%, transparent 100%); }
+.prog-icon-big { font-size: 3.5rem; margin-bottom: 16px; }
+.prog-title-big {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.prog-tagline { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+.prog-body { padding: 28px 32px; flex: 1; }
+.prog-feature-list { list-style: none; margin-bottom: 24px; }
+.prog-feature-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.prog-feature-list li:last-child { border-bottom: none; }
+.prog-feature-list li::before {
+  content: '✓';
+  color: var(--neon-green);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.prog-feature-list.orange li::before { color: var(--neon-orange); }
+.prog-feature-list.red li::before { color: var(--neon-red); }
+.prog-meta {
+  display: flex; gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
+}
+.prog-meta-item {
+  flex: 1; min-width: 100px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.prog-meta-val { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
+.prog-meta-lbl { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+.prog-price-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px;
+  background: rgba(0,0,0,0.2);
+  border-top: 1px solid var(--glass-border);
+}
+.prog-price { font-family: var(--font-display); font-size: 2.2rem; color: var(--neon-green); }
+.prog-price.orange { color: var(--neon-orange); }
+.prog-price.red { color: var(--neon-red); }
+.prog-price-period { font-size: 0.8rem; color: var(--text-muted); }
+
+/* Wide feature card */
+.prog-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.prog-featured .prog-header {
+  background: linear-gradient(135deg, rgba(0,255,136,0.06), rgba(255,107,0,0.04));
+  display: flex; flex-direction: column; justify-content: center;
+}
+.prog-featured .prog-body { border-top: none; border-left: 1px solid var(--glass-border); }
+
+@media (max-width: 1024px) {
+  .programs-full-grid { grid-template-columns: 1fr 1fr; }
+  .prog-featured { grid-column: auto; grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .programs-full-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="urgency-bar">🔥 Limited Slots Available — Join Any Program This Month & Get Free Nutrition Plan Worth ₹3,000</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/index1/" class="nav-logo">IRON<span>EMPIRE</span></a>
+    
+    <button class="nav-toggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero" style="padding-top:120px;">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">Home <span>›</span> Programs</div>
+      <h1 class="display" style="font-size:clamp(4rem,9vw,8rem);line-height:0.9;">
+        OUR<br><span class="text-orange">PROGRAMS</span>
+      </h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;margin-top:20px;max-width:540px;">
+        Six scientifically designed training systems. Each built for a specific goal. All proven to deliver results in Kanpur's most elite training environment.
+      </p>
+    </div>
+  </div>
+</section>
+<div class="glow-line" style="background:linear-gradient(90deg,transparent,var(--neon-orange),transparent);box-shadow:0 0 20px var(--neon-orange);"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="programs-full-grid">
+
+      <!-- Weight Loss -->
+      <div class="prog-full-card reveal delay-1">
+        <div class="prog-accent-bar"></div>
+        <div class="prog-header">
+          <div class="prog-icon-big">🔥</div>
+          <div class="badge badge-green" style="margin-bottom:12px;">Most Popular</div>
+          <h2 class="prog-title-big display text-green">WEIGHT LOSS</h2>
+          <p class="prog-tagline">Science-backed fat destruction. Combines HIIT, metabolic conditioning, and precision nutrition to burn fat and keep it off permanently.</p>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-feature-list">
+            <li>HIIT & metabolic circuit training (4x/week)</li>
+            <li>Custom caloric deficit nutrition plan</li>
+            <li>Weekly body composition tracking</li>
+            <li>Cardio programming + recovery protocols</li>
+            <li>Monthly progress photos & measurements</li>
+            <li>Access to all cardio & functional zones</li>
+          </ul>
+          <div class="prog-meta">
+            <div class="prog-meta-item"><div class="prog-meta-val">4–6</div><div class="prog-meta-lbl">Sessions/Week</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">8–12</div><div class="prog-meta-lbl">Week Program</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">All</div><div class="prog-meta-lbl">Levels</div></div>
+          </div>
+        </div>
+        <div class="prog-price-row">
+          <div>
+            <div class="prog-price">₹2,499</div>
+            <div class="prog-price-period">per month</div>
+          </div>
+          <a href="/contact/" class="btn btn-primary btn-sm">Join Now →</a>
+        </div>
+      </div>
+
+      <!-- Muscle Gain -->
+      <div class="prog-full-card reveal delay-2">
+        <div class="prog-accent-bar orange"></div>
+        <div class="prog-header orange-bg">
+          <div class="prog-icon-big">💪</div>
+          <div class="badge badge-orange" style="margin-bottom:12px;">High Demand</div>
+          <h2 class="prog-title-big display text-orange">MUSCLE GAIN</h2>
+          <p class="prog-tagline">Progressive overload strength training to build serious mass. Structured periodization designed for maximum hypertrophy and raw power.</p>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-feature-list orange">
+            <li>5-day split strength training program</li>
+            <li>Caloric surplus meal planning & supplements</li>
+            <li>Progressive overload tracking system</li>
+            <li>Powerlifting & bodybuilding techniques</li>
+            <li>Bi-weekly strength benchmarks</li>
+            <li>Full access to free weights & machines</li>
+          </ul>
+          <div class="prog-meta">
+            <div class="prog-meta-item"><div class="prog-meta-val">5</div><div class="prog-meta-lbl">Sessions/Week</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">12–16</div><div class="prog-meta-lbl">Week Program</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">Int+</div><div class="prog-meta-lbl">Level</div></div>
+          </div>
+        </div>
+        <div class="prog-price-row">
+          <div>
+            <div class="prog-price orange">₹2,999</div>
+            <div class="prog-price-period">per month</div>
+          </div>
+          <a href="/contact/" class="btn btn-orange btn-sm">Join Now →</a>
+        </div>
+      </div>
+
+      <!-- Personal Training -->
+      <div class="prog-full-card reveal delay-3">
+        <div class="prog-accent-bar red"></div>
+        <div class="prog-header red-bg">
+          <div class="prog-icon-big">🎯</div>
+          <div class="badge badge-red" style="margin-bottom:12px;">Premium</div>
+          <h2 class="prog-title-big display text-red">PERSONAL<br>TRAINING</h2>
+          <p class="prog-tagline">1-on-1 elite coaching. Your dedicated trainer builds everything around your unique body, goals, and schedule. Zero compromise.</p>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-feature-list red">
+            <li>Dedicated personal trainer (1-on-1 sessions)</li>
+            <li>Fully custom training & nutrition program</li>
+            <li>Daily workout tracking & form correction</li>
+            <li>Weekly check-ins & plan adjustments</li>
+            <li>Priority access & flexible scheduling</li>
+            <li>InBody scan + progress analytics</li>
+          </ul>
+          <div class="prog-meta">
+            <div class="prog-meta-item"><div class="prog-meta-val">3–6</div><div class="prog-meta-lbl">Sessions/Week</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">Ongoing</div><div class="prog-meta-lbl">Duration</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">Any</div><div class="prog-meta-lbl">Level</div></div>
+          </div>
+        </div>
+        <div class="prog-price-row">
+          <div>
+            <div class="prog-price red">₹5,999</div>
+            <div class="prog-price-period">per month</div>
+          </div>
+          <a href="/contact/" class="btn btn-sm" style="background:var(--neon-red);color:var(--black);box-shadow:var(--glow-red);">Join Now →</a>
+        </div>
+      </div>
+
+      <!-- Functional Fitness -->
+      <div class="prog-full-card reveal delay-1">
+        <div class="prog-accent-bar"></div>
+        <div class="prog-header">
+          <div class="prog-icon-big">⚡</div>
+          <div class="prog-title-big display text-green">FUNCTIONAL<br>FITNESS</div>
+          <p class="prog-tagline">Athletic performance training focused on real-world strength, mobility, endurance, and coordination.</p>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-feature-list">
+            <li>CrossFit-style WODs & circuits</li>
+            <li>Mobility & flexibility training</li>
+            <li>Olympic lifting fundamentals</li>
+            <li>Group or individual sessions</li>
+          </ul>
+          <div class="prog-meta">
+            <div class="prog-meta-item"><div class="prog-meta-val">4</div><div class="prog-meta-lbl">Sessions/Week</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">8 wks</div><div class="prog-meta-lbl">Cycle</div></div>
+          </div>
+        </div>
+        <div class="prog-price-row">
+          <div>
+            <div class="prog-price">₹1,999</div>
+            <div class="prog-price-period">per month</div>
+          </div>
+          <a href="/contact/" class="btn btn-primary btn-sm">Join Now →</a>
+        </div>
+      </div>
+
+      <!-- Yoga -->
+      <div class="prog-full-card reveal delay-2">
+        <div class="prog-accent-bar" style="background:linear-gradient(90deg,#aa00ff,#6600cc);box-shadow:0 0 20px rgba(170,0,255,0.4);"></div>
+        <div class="prog-header" style="background:linear-gradient(180deg,rgba(170,0,255,0.04) 0%,transparent 100%);">
+          <div class="prog-icon-big">🧘</div>
+          <div class="prog-title-big display" style="color:#cc66ff;">YOGA &<br>FLEXIBILITY</div>
+          <p class="prog-tagline">Recover faster, move better, and build mind-body strength. Expert-led yoga sessions for all levels.</p>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-feature-list" style="--check:#cc66ff;">
+            <li style="--before-color:#cc66ff;">Hatha, Vinyasa & Power Yoga sessions</li>
+            <li>Deep stretch & recovery protocols</li>
+            <li>Breathwork & mindfulness training</li>
+            <li>Injury prevention techniques</li>
+          </ul>
+          <div class="prog-meta">
+            <div class="prog-meta-item"><div class="prog-meta-val">3–5</div><div class="prog-meta-lbl">Sessions/Week</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">All</div><div class="prog-meta-lbl">Levels</div></div>
+          </div>
+        </div>
+        <div class="prog-price-row">
+          <div>
+            <div class="prog-price" style="color:#cc66ff;">₹1,499</div>
+            <div class="prog-price-period">per month</div>
+          </div>
+          <a href="/contact/" class="btn btn-sm" style="background:#cc66ff;color:#000;">Join Now →</a>
+        </div>
+      </div>
+
+      <!-- Sports Performance -->
+      <div class="prog-full-card reveal delay-3">
+        <div class="prog-accent-bar orange"></div>
+        <div class="prog-header orange-bg">
+          <div class="prog-icon-big">🏃</div>
+          <div class="prog-title-big display text-orange">SPORTS<br>PERFORMANCE</div>
+          <p class="prog-tagline">For athletes who want to dominate their sport. Speed, power, agility, and sports-specific conditioning.</p>
+        </div>
+        <div class="prog-body">
+          <ul class="prog-feature-list orange">
+            <li>Speed & agility ladder drills</li>
+            <li>Plyometrics & explosive power training</li>
+            <li>Sport-specific strength protocols</li>
+            <li>Recovery & periodization planning</li>
+          </ul>
+          <div class="prog-meta">
+            <div class="prog-meta-item"><div class="prog-meta-val">5</div><div class="prog-meta-lbl">Sessions/Week</div></div>
+            <div class="prog-meta-item"><div class="prog-meta-val">Int+</div><div class="prog-meta-lbl">Level</div></div>
+          </div>
+        </div>
+        <div class="prog-price-row">
+          <div>
+            <div class="prog-price orange">₹3,499</div>
+            <div class="prog-price-period">per month</div>
+          </div>
+          <a href="/contact/" class="btn btn-orange btn-sm">Join Now →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title display" style="font-size:clamp(3rem,7vw,6rem);margin-bottom:20px;">
+        NOT SURE WHICH<br><span class="text-green">PROGRAM?</span>
+      </h2>
+      <p style="color:var(--text-secondary);font-size:1.1rem;max-width:480px;margin:0 auto 40px;">
+        Book a free consultation. Our coaches will assess your goals and design the perfect program for you.
+      </p>
+      <a href="/contact/" class="btn btn-primary">Book Free Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><div class="footer-logo">IRON<span>EMPIRE</span></div><p class="footer-desc">Kanpur's most premium fitness destination.</p><div class="footer-social"><a href="#" class="social-btn">📘</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">▶️</a></div></div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="/index1/">Home</a></li><li><a href="/about1/">About</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><div class="footer-heading">Programs</div><ul class="footer-links"><li><a href="/programs/">Weight Loss</a></li><li><a href="/programs/">Muscle Gain</a></li><li><a href="/programs/">Personal Training</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><ul class="footer-links"><li><a href="tel:+919876543210">📞 +91 98765 43210</a></li><li><a href="https://wa.me/919876543210">💬 WhatsApp</a></li><li><a href="/contact/">📍 Swaroop Nagar, Kanpur</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Iron Empire Gym.</span><span>Kanpur's #1 Premium Gym 🏆</span></div>
+</div></footer>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

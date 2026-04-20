@@ -1,0 +1,397 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us — Iron Empire Gym Kanpur</title>
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<style>
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+}
+.contact-info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+}
+.contact-info-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.contact-info-item:last-child { border-bottom: none; }
+.ci-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  background: rgba(0,255,136,0.06);
+}
+.ci-label {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 4px;
+}
+.ci-value {
+  font-size: 0.95rem; color: var(--text-primary);
+  font-weight: 500;
+}
+.ci-value a { color: var(--text-primary); transition: var(--transition); }
+.ci-value a:hover { color: var(--neon-green); }
+
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 18px 24px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: none;
+  transition: var(--transition);
+  margin-top: 24px;
+  text-decoration: none;
+}
+.whatsapp-btn:hover {
+  background: #1ebe5b;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(37,211,102,0.4);
+}
+.wa-icon { font-size: 1.5rem; }
+.wa-text-small { font-size: 0.75rem; font-weight: 400; opacity: 0.85; }
+
+/* FORM */
+.contact-form-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+}
+.form-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem; margin-bottom: 6px;
+}
+.form-subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 30px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-secondary); margin-bottom: 8px;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--neon-green);
+  background: rgba(0,255,136,0.04);
+  box-shadow: 0 0 0 3px rgba(0,255,136,0.1);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+.form-select option { background: #111; }
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  width: 100%;
+  background: var(--neon-green);
+  color: var(--black);
+  border: none;
+  border-radius: 10px;
+  padding: 18px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: var(--transition);
+  box-shadow: var(--glow-green);
+  position: relative; overflow: hidden;
+}
+.form-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 60px rgba(0,255,136,0.5);
+}
+.form-note { font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 14px; }
+
+/* Map */
+.map-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+.map-wrap iframe { display: block; width: 100%; height: 420px; border: none; filter: brightness(0.85) saturate(0.5); }
+.map-overlay-badge {
+  position: absolute; top: 20px; left: 20px;
+  background: var(--dark); border: 1px solid var(--glass-border);
+  border-radius: 10px; padding: 12px 16px;
+  backdrop-filter: blur(10px);
+}
+.map-badge-name { font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+.map-badge-addr { font-size: 0.78rem; color: var(--text-secondary); }
+
+/* Hours table */
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+.hours-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+}
+.hours-day { font-size: 0.88rem; color: var(--text-secondary); }
+.hours-time { font-family: var(--font-heading); font-weight: 700; font-size: 0.88rem; color: var(--neon-green); }
+.hours-time.closed { color: var(--text-muted); }
+
+/* Success message */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.form-success.show { display: block; }
+.form-success-icon { font-size: 4rem; margin-bottom: 16px; }
+.form-success h3 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 10px; color: var(--neon-green); }
+
+@media (max-width: 1024px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hours-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<!-- <div class="urgency-bar">📞 Call or WhatsApp Now — Our team responds within 15 minutes · Book your FREE trial today!</div> -->
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">IRON<span>EMPIRE</span></a>
+    <ul class="nav-links">
+  <li><a href="{% url 'home' %}">Home</a></li>
+  <li><a href="{% url 'about' %}">About</a></li>
+  <li><a href="{% url 'programs' %}">Programs</a></li>
+  <li><a href="{% url 'trainers' %}">Trainers</a></li>
+  <li><a href="{% url 'pricing' %}">Pricing</a></li>
+  <li><a href="{% url 'contact' %}">Contact</a></li>
+  <li><a href="{% url 'pricing' %}" class="nav-cta">Join Now</a></li>
+</ul>
+    <button class="nav-toggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero" style="padding-top:120px;">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">Home <span>›</span> Contact</div>
+      <h1 class="display" style="font-size:clamp(4rem,9vw,8rem);line-height:0.9;">
+        GET IN<br><span class="text-green">TOUCH</span>
+      </h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;margin-top:20px;max-width:500px;">
+        Have questions? Want to book a trial? Our team responds fast. Reach us by phone, WhatsApp, or fill the form below.
+      </p>
+    </div>
+  </div>
+</section>
+<div class="glow-line"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info Column -->
+      <div class="reveal-left">
+        <div class="contact-info-card">
+          <div class="section-tag" style="margin-bottom:20px;">Contact Details</div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Phone</div>
+              <div class="ci-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+              <div class="ci-value"><a href="tel:+919876543211">+91 98765 43211</a></div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value"><a href="mailto:info@ironempire.in">info@ironempire.in</a></div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label">Address</div>
+              <div class="ci-value">12/34, Swaroop Nagar<br>Near Phoolbagh Chowk<br>Kanpur, UP 208002</div>
+            </div>
+          </div>
+          <a href="https://wa.me/919876543210?text=Hi%2C%20I'm%20interested%20in%20joining%20Iron%20Empire%20Gym!" class="whatsapp-btn" target="_blank">
+            <span class="wa-icon">💬</span>
+            <div>
+              <div>Chat on WhatsApp</div>
+              <div class="wa-text-small">Typically replies in under 15 minutes</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Opening Hours -->
+        <div class="contact-info-card" style="margin-top:24px;">
+          <div class="section-tag" style="margin-bottom:20px;">Opening Hours</div>
+          <div class="hours-grid">
+            <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">5am – 11pm</span></div>
+            <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">5am – 11pm</span></div>
+            <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">5am – 11pm</span></div>
+            <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">5am – 11pm</span></div>
+            <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">5am – 11pm</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">6am – 10pm</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">7am – 8pm</span></div>
+          </div>
+          <p style="color:var(--neon-green);font-size:0.82rem;margin-top:14px;font-family:var(--font-heading);font-weight:700;letter-spacing:0.1em;">PRO & ELITE MEMBERS: 24/7 ACCESS</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrap reveal-right">
+        <div id="form-area">
+          <h2 class="form-title display">SEND US A<br><span class="text-green">MESSAGE</span></h2>
+          <p class="form-subtitle">Fill in your details and we'll get back to you within 1 hour. Or book a free trial session directly.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" placeholder="Rahul" id="fname"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Sharma"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-input" placeholder="+91 98765 43210" id="phone"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" placeholder="you@email.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">I'm Interested In *</label>
+            <select class="form-select" id="interest">
+              <option value="">Select a program or query</option>
+              <option>General Membership</option>
+              <option>Weight Loss Program</option>
+              <option>Muscle Gain Program</option>
+              <option>Personal Training</option>
+              <option>Yoga & Flexibility</option>
+              <option>Corporate / Group Package</option>
+              <option>Free Trial Session</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Goal / Message</label>
+            <textarea class="form-textarea" placeholder="Tell us your fitness goal or any specific questions..."></textarea>
+          </div>
+
+          <button class="form-submit" onclick="submitForm()">
+            Send Message & Book Free Trial →
+          </button>
+          <p class="form-note">🔒 Your information is 100% private. We'll never spam you.</p>
+        </div>
+
+        <div class="form-success" id="form-success">
+          <div class="form-success-icon">✅</div>
+          <h3>Message Sent!</h3>
+          <p style="color:var(--text-secondary);margin-bottom:24px;">We've received your message and will get back to you within 1 hour. Check your phone for our WhatsApp message!</p>
+          <a href="https://wa.me/919876543210" class="whatsapp-btn" style="width:auto;display:inline-flex;">
+            <span class="wa-icon">💬</span>
+            <span>Also message us on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="section-sm" style="background:var(--dark2);">
+  <div class="container">
+    <div style="margin-bottom:30px;" class="reveal">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title display" style="font-size:clamp(2rem,4vw,3rem);">WE'RE RIGHT <span class="text-green">HERE</span></h2>
+    </div>
+    <div class="map-wrap reveal">
+      <!-- Embedded Google Map for Kanpur, Swaroop Nagar -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3570.1!2d80.3319!3d26.4499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c4770b127c46f%3A0x1778302a9fbe7b41!2sSwaroop%20Nagar%2C%20Kanpur%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="map-overlay-badge">
+        <div class="map-badge-name">🏋️ Iron Empire Gym</div>
+        <div class="map-badge-addr">12/34 Swaroop Nagar, Kanpur</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;" class="reveal">
+      <a href="https://maps.google.com/?q=Swaroop+Nagar+Kanpur" target="_blank" class="btn btn-secondary btn-sm">Open in Google Maps</a>
+      <a href="https://wa.me/919876543210?text=Hi%2C%20can%20you%20share%20directions%20to%20Iron%20Empire%20Gym?" target="_blank" class="whatsapp-btn" style="padding:11px 20px;font-size:0.85rem;border-radius:8px;width:auto;">💬 Get Directions on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><div class="footer-logo">IRON<span>EMPIRE</span></div><p class="footer-desc">Kanpur's most premium fitness destination.</p><div class="footer-social"><a href="#" class="social-btn">📘</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">▶️</a></div></div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="/index1/">Home</a></li><li><a href="/about1/">About</a></li><li><a href="programs.html">Programs</a></li></ul></div>
+    <div><div class="footer-heading">Programs</div><ul class="footer-links"><li><a href="/programs/">Weight Loss</a></li><li><a href="/programs/">Muscle Gain</a></li><li><a href="/programs/">Personal Training</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><ul class="footer-links"><li><a href="tel:+919876543210">📞 +91 98765 43210</a></li><li><a href="https://wa.me/919876543210">💬 WhatsApp</a></li><li><a href="/contact/">📍 Swaroop Nagar, Kanpur</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Iron Empire Gym.</span><span>Kanpur's #1 Premium Gym 🏆</span></div>
+</div></footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+<script>
+function submitForm() {
+  const fname = document.getElementById('fname').value;
+  const phone = document.getElementById('phone').value;
+  const interest = document.getElementById('interest').value;
+  if (!fname || !phone) {
+    alert('Please enter your name and phone number to continue.');
+    return;
+  }
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('form-success').classList.add('show');
+  window.scrollTo({ top: document.getElementById('form-success').offsetTop - 100, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
